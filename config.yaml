@@ -1,0 +1,67 @@
+# Configuration for Retinex Decomposition Revisited (Low-Light Image Enhancement)
+# All paths are relative to the project root unless overridden via CLI or environment.
+
+model:
+  architecture: RetinexLogNet
+  channels: 32
+  grid: 12
+  eps: 0.001
+
+checkpoints:
+  default: checkpoints_exdark_full/best.pth
+  candidates:
+    - checkpoints_exdark_full/best.pth
+    - checkpoints_exdark_full/last.pth
+    - checkpoints_3000/best.pth
+    - checkpoints_3000/last.pth
+
+inference:
+  device: auto  # auto | cpu | cuda
+  border_padding: 16
+  preserve_original_size: true
+  max_size: null  # set an integer (e.g. 512 or 1024) to cap longest image side
+  default_preset: balanced
+  presets:
+    natural:
+      brightness: 0.15
+      shadow_lift: 0.55
+      color_strength: 0.85
+      color_balance: false
+    balanced:
+      brightness: 0.25
+      shadow_lift: 0.55
+      color_strength: 0.85
+      color_balance: false
+    bright:
+      brightness: 0.30
+      shadow_lift: 0.65
+      color_strength: 0.75
+      color_balance: true
+
+datasets:
+  lol_v1_eval_low: LOL_dataset/eval15/low
+  lol_v1_eval_high: LOL_dataset/eval15/high
+  lol_v1_train_low: LOL_dataset/our485/low
+  lol_v1_train_high: LOL_dataset/our485/high
+  exdark: ExDark
+  sample_input: IN_DIR
+  lol_v2_low: null
+  lol_v2_high: null
+  fivek_low: null
+  fivek_high: null
+  sice: null
+  unpaired_benchmarks:
+    lime: null
+    dicm: null
+    npe: null
+    mef: null
+
+outputs:
+  inference_dir: outputs/inference
+  batch_dir: outputs/batch
+  eval_dir: outputs/evaluation
+  viz_dir: outputs/visualizations
+
+logging:
+  level: INFO
+  log_file: outputs/retinex.log

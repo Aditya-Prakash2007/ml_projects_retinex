@@ -1,0 +1,19 @@
+# Core deep learning & image processing (tested on Python 3.13 + torch 2.11.0+cpu)
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+Pillow>=10.0.0
+matplotlib>=3.7.0
+PyYAML>=6.0
+
+# Web UI
+streamlit>=1.32.0
+
+# Testing & utilities
+pytest>=7.4.0
+scipy>=1.10.0
+
+# Optional perceptual / no-reference metrics (reported as 'n/a' when absent)
+# lpips>=0.1.4
+# pyiqa>=0.1.10
+# safetensors>=0.4.0
